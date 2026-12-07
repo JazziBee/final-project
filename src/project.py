@@ -19,11 +19,16 @@ color_width = 300
 color_height = 250         
 color1 = pygame.Color(255, 255, 255)
 color2 = pygame.Color(255, 255, 255)
-mixed_color = pygame.Color(255, 255, 255)
+mixed_color1 = pygame.Color(255, 255, 255)
+mixed_color2 = pygame.Color(255, 255, 255)
+mixed_color3 = pygame.Color(255, 255, 255)
+mixed_color4 = pygame.Color(255, 255, 255)
+mixed_color5 = pygame.Color(255, 255, 255)
 color_surface1 = pygame.Surface((color_width, color_height))
 color_surface2 = pygame.Surface((color_width, color_height))
-mixed_color_surface = pygame.Surface((color_width, color_height))
+mixed_color_surface1 = pygame.Surface((color_width, color_height))
 midpoints = 1
+start_y = 75
 
 ui_manager = pygame_gui.UIManager((screen_width, screen_height), theme_path="style.json")
 background = pygame.Surface((screen_width, screen_height))
@@ -31,7 +36,7 @@ background.fill("#44404c")
 
 
 color_picker_button1 = UIButton(
-    relative_rect=pygame.Rect(625, 75, color_width/2, 30),
+    relative_rect=pygame.Rect(625, start_y, color_width/2, 30),
     text=f'pick color 1',
     manager=ui_manager,
     )                                     
@@ -60,7 +65,7 @@ clock = pygame.time.Clock()
 
 
 
-def main(col_height, midpoints):
+def main(col_height, midpoints):          
     time_delta = clock.tick(60) / 1000
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -87,17 +92,24 @@ def main(col_height, midpoints):
             midpoint_button1.disable()
             midpoint_button2.enable()
             midpoint_button3.enable()
+            col_height = 250
         elif midpoints == 3:
             midpoint_button2.disable()
             midpoint_button1.enable()
             midpoint_button3.enable()
+            col_height = 250//1.5
+            for num in range(0,3):
+                mixed_color2[num] = (int(color1[num]*1.25) + int(color2[num]*0.75)) // 2
+            for num in range(0,3):
+                mixed_color3[num] = (int(color1[num]*0.75) + int(color2[num]*1.25)) // 2
         elif midpoints == 5:
             midpoint_button3.disable()
             midpoint_button1.enable()
             midpoint_button2.enable()
+            col_height = 250//2.5
 
         for num in range(0,3):
-            mixed_color[num] = (color1[num] + color2[num]) // 2
+            mixed_color1[num] = (color1[num] + color2[num]) // 2
         
         ui_manager.process_events(event)
         
@@ -105,17 +117,19 @@ def main(col_height, midpoints):
 
     color_surface1.fill(color1)
     color_surface2.fill(color2)
-    mixed_color_surface.fill(mixed_color)
+    mixed_color_surface1.fill(mixed_color1)
+    mixed_color_surface2.fill(mixed_color2)
+    mixed_color_surface3.fill(mixed_color3)
+    mixed_color_surface4.fill(mixed_color4)
+    mixed_color_surface5.fill(mixed_color5)
 
 
     SCREEN.blit(background, (0, 0))
-    SCREEN.blit(mixed_color_surface, (625, 375))
-    SCREEN.blit(color_surface1, (625, 75))
-    SCREEN.blit(color_surface2, (625, 675))
+    draw_colors()
     FONT.render_to(SCREEN, (950, 100), f"({color1[0]},{color1[1]},{color1[2]})", (0, 0, 0))
     FONT.render_to(SCREEN, (950, 140), f"({rgb_to_hex_conversion(color1[0], color1[1], color1[2])})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 400), f"({mixed_color[0]},{mixed_color[1]},{mixed_color[2]})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 440), f"({rgb_to_hex_conversion(mixed_color[0], mixed_color[1], mixed_color[2])})", (0, 0, 0))
+    FONT.render_to(SCREEN, (950, 400), f"({mixed_color1[0]},{mixed_color1[1]},{mixed_color1[2]})", (0, 0, 0))
+    FONT.render_to(SCREEN, (950, 440), f"({rgb_to_hex_conversion(mixed_color1[0], mixed_color1[1], mixed_color1[2])})", (0, 0, 0))
     FONT.render_to(SCREEN, (950, 700), f"({color2[0]},{color2[1]},{color2[2]})", (0, 0, 0))
     FONT.render_to(SCREEN, (950, 740), f"({rgb_to_hex_conversion(color2[0], color2[1], color2[2])})", (0, 0, 0))
     
@@ -140,15 +154,38 @@ def color_button(col):
     color_picker_button1.disable()
     color_picker_button2.disable()
 
-def create_midpoints():
-    pass
+def draw_colors():
+    if midpoints == 1:
+        start_y = 75
+        SCREEN.blit(color_surface1, (625, start_y))
+        SCREEN.blit(color_surface2, (625, 675))
+        SCREEN.blit(mixed_color_surface1, (625, 375))
+    if midpoints == 3:
+        start_y = 25
+        SCREEN.blit(color_surface1, (625, start_y))
+        SCREEN.blit(color_surface2, (625, 815))
+        SCREEN.blit(mixed_color_surface1, (625, 425))
+        SCREEN.blit(mixed_color_surface2, (625, 225))
+        SCREEN.blit(mixed_color_surface3, (625, 620))
+    if midpoints == 5:
+        SCREEN.blit(color_surface1, (625, 35))
+        SCREEN.blit(color_surface2, (625, 875))
+        SCREEN.blit(mixed_color_surface1, (625, 445))
+        SCREEN.blit(mixed_color_surface2, (625, 165))
+        SCREEN.blit(mixed_color_surface3, (625, 300))
+        SCREEN.blit(mixed_color_surface4, (625, 590))
+        SCREEN.blit(mixed_color_surface5, (625, 735))
 
 color_button(color1)
 
 while True:
     color_surface1 = pygame.Surface((color_width, color_height))
     color_surface2 = pygame.Surface((color_width, color_height))
-    mixed_color_surface = pygame.Surface((color_width, color_height))
+    mixed_color_surface1 = pygame.Surface((color_width, color_height))
+    mixed_color_surface2 = pygame.Surface((color_width, color_height))
+    mixed_color_surface3 = pygame.Surface((color_width, color_height))
+    mixed_color_surface4 = pygame.Surface((color_width, color_height))
+    mixed_color_surface5 = pygame.Surface((color_width, color_height))
 
     if __name__ == "__main__":
         color_height, midpoints = main(color_height, midpoints)
