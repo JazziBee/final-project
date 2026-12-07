@@ -16,18 +16,18 @@ screen_height = 1000
 FONT = pygame.freetype.Font("Pangolin-Regular.ttf", 24)
 SCREEN = pygame.display.set_mode((screen_width, screen_height))
 color_width = 300
-color_height = 250
-selected_color = 0
+color_height = 250         
 color1 = pygame.Color(255, 255, 255)
 color2 = pygame.Color(255, 255, 255)
 mixed_color = pygame.Color(255, 255, 255)
+color_surface1 = pygame.Surface((color_width, color_height))
+color_surface2 = pygame.Surface((color_width, color_height))
+mixed_color_surface = pygame.Surface((color_width, color_height))
+midpoints = 1
 
-def rgb_to_hex_conversion(r, g, b):
-    return '#' + ('{:x}{:x}{:x}').format(r, g, b)
-
-ui_manager = pygame_gui.UIManager((screen_width, screen_height))
+ui_manager = pygame_gui.UIManager((screen_width, screen_height), theme_path="style.json")
 background = pygame.Surface((screen_width, screen_height))
-background.fill("#3a3b3c")
+background.fill("#44404c")
 
 
 color_picker_button1 = UIButton(
@@ -35,28 +35,32 @@ color_picker_button1 = UIButton(
     text=f'pick color 1',
     manager=ui_manager,
     )                                     
-color_picker = None
 color_picker_button2 = UIButton(
     relative_rect=pygame.Rect(625, 675, color_width/2, 30),
     text='pick color 2',
     manager=ui_manager,
-    ) 
-color_picker = None 
-
-color_surface1 = pygame.Surface((color_width, color_height))
-color_surface1.fill(color1)
-
-color_surface2 = pygame.Surface((color_width, color_height))
-color_surface2.fill(color2)
-
-mixed_color_surface = pygame.Surface((color_width, color_height))
-mixed_color_surface.fill(mixed_color)
-
-
+    )
+midpoint_button1 = UIButton(
+    relative_rect=pygame.Rect(125, 550, 400, 50),
+    text=f'1 midpoint',
+    manager=ui_manager,
+    )  
+midpoint_button2 = UIButton(
+    relative_rect=pygame.Rect(125, 620, 400, 50),
+    text=f'3 midpoints',
+    manager=ui_manager,
+    )    
+midpoint_button3 = UIButton(
+    relative_rect=pygame.Rect(125, 680, 400, 50),
+    text=f'5 midpoints',
+    manager=ui_manager,
+    )                                 
  
 clock = pygame.time.Clock()
- 
-while True:
+
+
+
+def main(col_height, midpoints):
     time_delta = clock.tick(60) / 1000
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -64,37 +68,38 @@ while True:
             sys.exit()
 
         if event.type == pygame_gui.UI_BUTTON_PRESSED and event.ui_element == color_picker_button1:
-            color_picker = UIColourPickerDialog(
-                pygame.Rect(10, 15, 600, 400),
-                ui_manager,
-                window_title="select color 1",
-                initial_colour=color1
-                )
-            selected_color = 0
-            color_picker_button1.disable()
-            color_picker_button2.disable()
+            color_button(color1)
         if event.type == pygame_gui.UI_BUTTON_PRESSED and event.ui_element == color_picker_button2:
-            color_picker = UIColourPickerDialog(
-                pygame.Rect(10, 15, 600, 400),
-                ui_manager,
-                window_title="select color 2",
-                initial_colour=color2
-                )
-            selected_color = 1
-            color_picker_button2.disable()
-            color_picker_button1.disable()
-
+            color_button(color2)
 
         if event.type == pygame_gui.UI_WINDOW_CLOSE:
             color_picker_button1.enable()
             color_picker_button2.enable()
-            color_picker = None
+
+        if event.type == pygame_gui.UI_BUTTON_PRESSED and event.ui_element == midpoint_button1:
+            midpoints = 1
+        if event.type == pygame_gui.UI_BUTTON_PRESSED and event.ui_element == midpoint_button2:
+            midpoints = 3
+        if event.type == pygame_gui.UI_BUTTON_PRESSED and event.ui_element == midpoint_button3:
+                midpoints = 5
+
+        if midpoints == 1:
+            midpoint_button1.disable()
+            midpoint_button2.enable()
+            midpoint_button3.enable()
+        elif midpoints == 3:
+            midpoint_button2.disable()
+            midpoint_button1.enable()
+            midpoint_button3.enable()
+        elif midpoints == 5:
+            midpoint_button3.disable()
+            midpoint_button1.enable()
+            midpoint_button2.enable()
 
         for num in range(0,3):
             mixed_color[num] = (color1[num] + color2[num]) // 2
         
         ui_manager.process_events(event)
-        
         
     ui_manager.update(time_delta)
 
@@ -118,4 +123,32 @@ while True:
     ui_manager.draw_ui(SCREEN)
  
     pygame.display.update()
- 
+
+    return col_height, midpoints
+
+
+def rgb_to_hex_conversion(r, g, b):
+    return '#' + ('{:x}{:x}{:x}').format(r, g, b)
+
+def color_button(col):
+    color_picker = UIColourPickerDialog(
+        pygame.Rect(10, 15, 600, 400),
+        ui_manager,
+        window_title="select color",
+        initial_colour=col,
+        )
+    color_picker_button1.disable()
+    color_picker_button2.disable()
+
+def create_midpoints():
+    pass
+
+color_button(color1)
+
+while True:
+    color_surface1 = pygame.Surface((color_width, color_height))
+    color_surface2 = pygame.Surface((color_width, color_height))
+    mixed_color_surface = pygame.Surface((color_width, color_height))
+
+    if __name__ == "__main__":
+        color_height, midpoints = main(color_height, midpoints)
