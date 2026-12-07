@@ -99,17 +99,25 @@ def main(col_height, midpoints):
             midpoint_button3.enable()
             col_height = 250//1.5
             for num in range(0,3):
-                mixed_color2[num] = (int(color1[num]*1.25) + int(color2[num]*0.75)) // 2
+                mixed_color2[num] = round((round(color1[num]*1.30) + round(color2[num]*0.70)) / 2)
             for num in range(0,3):
-                mixed_color3[num] = (int(color1[num]*0.75) + int(color2[num]*1.25)) // 2
+                mixed_color3[num] = round((round(color1[num]*0.70) + round(color2[num]*1.30)) / 2)
         elif midpoints == 5:
             midpoint_button3.disable()
             midpoint_button1.enable()
             midpoint_button2.enable()
             col_height = 250//2.5
+            for num in range(0,3):
+                mixed_color2[num] = round((round(color1[num]*1.50) + round(color2[num]*0.50)) / 2)
+            for num in range(0,3):
+                mixed_color3[num] = round((round(color1[num]*1.30) + round(color2[num]*0.70)) / 2)
+            for num in range(0,3):
+                mixed_color4[num] = round((round(color1[num]*0.70) + round(color2[num]*1.30)) / 2)
+            for num in range(0,3):
+                mixed_color5[num] = round((round(color1[num]*0.50) + round(color2[num]*1.50)) / 2)
 
         for num in range(0,3):
-            mixed_color1[num] = (color1[num] + color2[num]) // 2
+            mixed_color1[num] = round((color1[num] + color2[num]) / 2)
         
         ui_manager.process_events(event)
         
@@ -123,15 +131,35 @@ def main(col_height, midpoints):
     mixed_color_surface4.fill(mixed_color4)
     mixed_color_surface5.fill(mixed_color5)
 
+    if midpoints == 1:
+        SCREEN.blit(background, (0, 0))
+        draw_colors()
+        FONT.render_to(SCREEN, (950, 100), f"({color1[0]},{color1[1]},{color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 140), f"({rgb_to_hex_conversion(color1[0], color1[1], color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 400), f"({mixed_color1[0]},{mixed_color1[1]},{mixed_color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 440), f"({rgb_to_hex_conversion(mixed_color1[0], mixed_color1[1], mixed_color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 700), f"({color2[0]},{color2[1]},{color2[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 740), f"({rgb_to_hex_conversion(color2[0], color2[1], color2[2])})", (0, 0, 0))
 
-    SCREEN.blit(background, (0, 0))
-    draw_colors()
-    FONT.render_to(SCREEN, (950, 100), f"({color1[0]},{color1[1]},{color1[2]})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 140), f"({rgb_to_hex_conversion(color1[0], color1[1], color1[2])})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 400), f"({mixed_color1[0]},{mixed_color1[1]},{mixed_color1[2]})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 440), f"({rgb_to_hex_conversion(mixed_color1[0], mixed_color1[1], mixed_color1[2])})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 700), f"({color2[0]},{color2[1]},{color2[2]})", (0, 0, 0))
-    FONT.render_to(SCREEN, (950, 740), f"({rgb_to_hex_conversion(color2[0], color2[1], color2[2])})", (0, 0, 0))
+    elif midpoints == 3:
+        SCREEN.blit(background, (0, 0))
+        draw_colors()
+        FONT.render_to(SCREEN, (950, start_y), f"({color1[0]},{color1[1]},{color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 120), f"({rgb_to_hex_conversion(color1[0], color1[1], color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 450), f"({mixed_color1[0]},{mixed_color1[1]},{mixed_color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 490), f"({rgb_to_hex_conversion(mixed_color1[0], mixed_color1[1], mixed_color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 840), f"({color2[0]},{color2[1]},{color2[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 880), f"({rgb_to_hex_conversion(color2[0], color2[1], color2[2])})", (0, 0, 0))
+
+    elif midpoints == 5:
+        SCREEN.blit(background, (0, 0))
+        draw_colors()
+        FONT.render_to(SCREEN, (950, 100), f"({color1[0]},{color1[1]},{color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 140), f"({rgb_to_hex_conversion(color1[0], color1[1], color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 400), f"({mixed_color1[0]},{mixed_color1[1]},{mixed_color1[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 440), f"({rgb_to_hex_conversion(mixed_color1[0], mixed_color1[1], mixed_color1[2])})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 700), f"({color2[0]},{color2[1]},{color2[2]})", (0, 0, 0))
+        FONT.render_to(SCREEN, (950, 740), f"({rgb_to_hex_conversion(color2[0], color2[1], color2[2])})", (0, 0, 0))
     
  
     ui_manager.draw_ui(SCREEN)
@@ -149,10 +177,10 @@ def color_button(col):
         pygame.Rect(10, 15, 600, 400),
         ui_manager,
         window_title="select color",
-        initial_colour=col,
+        initial_colour=col
         )
-    color_picker_button1.disable()
-    color_picker_button2.disable()
+    # color_picker_button1.disable()
+    # color_picker_button2.disable()
 
 def draw_colors():
     if midpoints == 1:
