@@ -1,7 +1,7 @@
 # Digital Color Blender
 
 ## Demo
-Demo Video: <URL>
+Demo Video: <https://youtu.be/Y_2E7wazq2Q>
 
 ## GitHub Repository
 GitHub Repo: <https://github.com/JazziBee/final-project.git>
